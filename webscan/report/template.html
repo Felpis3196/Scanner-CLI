@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebScan Report</title>
+    <style>
+        body { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: #0f172a; color: #e2e8f0; padding: 2rem; }
+        h1 { color: #38bdf8; }
+        .meta { color: #94a3b8; margin-bottom: 2rem; }
+        .summary { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+        .badge { padding: .5rem 1rem; border-radius: 4px; font-weight: bold; color: #fff; }
+        .badge.severity-critical { background: #dc2626; }
+        .badge.severity-high { background: #ea580c; }
+        .badge.severity-medium { background: #ca8a04; }
+        .badge.severity-low { background: #2563eb; }
+        .badge.severity-info { background: #6b7280; }
+        .badge.total { background: #334155; }
+        .finding { background: #1e293b; border-left: 4px solid #6b7280; padding: 1rem; margin: .75rem 0; border-radius: 4px; }
+        .finding.severity-critical { border-color: #dc2626; }
+        .finding.severity-critical .severity-label { color: #dc2626; }
+        .finding.severity-high { border-color: #ea580c; }
+        .finding.severity-high .severity-label { color: #ea580c; }
+        .finding.severity-medium { border-color: #ca8a04; }
+        .finding.severity-medium .severity-label { color: #ca8a04; }
+        .finding.severity-low { border-color: #2563eb; }
+        .finding.severity-low .severity-label { color: #2563eb; }
+        .finding.severity-info { border-color: #6b7280; }
+        .finding.severity-info .severity-label { color: #6b7280; }
+        .finding.error { border-color: #ca8a04; }
+        .section-title { color: #38bdf8; margin-top: 2rem; border-bottom: 1px solid #334155; padding-bottom: .5rem; }
+        .muted { color: #94a3b8; }
+        .small { font-size: .875rem; }
+        code { color: #bae6fd; }
+    </style>
+</head>
+<body>
+    <h1>WebScan — Relatório de Vulnerabilidades</h1>
+    <div class="meta">
+        Alvo: <code>{{ result.target }}</code><br>
+        Início: {{ result.started_at }}<br>
+        Fim: {{ result.finished_at }}
+    </div>
+
+    <div class="summary">
+        {% for severity in ordered_severities %}
+            {% set count = result.summary.get(severity, 0) %}
+            {% if count > 0 %}
+                <div class="badge severity-{{ severity }}">{{ count }} {{ severity.upper() }}</div>
+            {% endif %}
+        {% endfor %}
+        <div class="badge total">{{ result.summary.total }} TOTAL</div>
+    </div>
+
+    {% if result.errors %}
+        <h2 class="section-title">Erros</h2>
+        {% for error in result.errors %}
+            <div class="finding error">
+                <strong>{{ error.module }}</strong>: {{ error.message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    {% for module, findings in result.findings_by_module.items() %}
+        {% if findings %}
+            <h2 class="section-title">{{ section_names.get(module, module) }}</h2>
+            {% for finding in findings %}
+                {% set severity = finding.severity %}
+                <div class="finding severity-{{ severity }}">
+                    <strong class="severity-label">[{{ severity.upper() }}]</strong>
+                    <strong>{{ finding.title }}</strong>
+                    <p>{{ finding.description }}</p>
+                    {% if finding.url %}<div class="small muted">URL: {{ finding.url }}</div>{% endif %}
+                    {% if finding.evidence %}<div class="small muted">Evidência: {{ finding.evidence }}</div>{% endif %}
+                    {% if finding.recommendation %}<div class="small muted">Recomendação: {{ finding.recommendation }}</div>{% endif %}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endfor %}
+
+    {% if result.summary.total == 0 and not result.errors %}
+        <p class="muted">Nenhum finding retornado pelos módulos executados.</p>
+    {% endif %}
+</body>
+</html>

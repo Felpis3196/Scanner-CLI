@@ -1,0 +1,130 @@
+{
+  "target": "http://tesla.com.br",
+  "modules": [
+    "headers",
+    "endpoints",
+    "auth",
+    "ssl",
+    "info_leak",
+    "cors"
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 6,
+    "medium": 3,
+    "low": 2,
+    "info": 0,
+    "total": 11
+  },
+  "findings_by_module": {
+    "headers": [
+      {
+        "module": "headers",
+        "title": "Header ausente: Strict-Transport-Security",
+        "severity": "high",
+        "description": "HSTS não configurado; permite downgrade para HTTP.",
+        "recommendation": "Adicionar Strict-Transport-Security: max-age=31536000; includeSubDomains.",
+        "url": "http://tesla.com.br"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: X-Frame-Options",
+        "severity": "medium",
+        "description": "Sem proteção contra clickjacking.",
+        "recommendation": "Adicionar X-Frame-Options: DENY ou SAMEORIGIN.",
+        "url": "http://tesla.com.br"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: X-Content-Type-Options",
+        "severity": "medium",
+        "description": "MIME sniffing pode estar habilitado.",
+        "recommendation": "Adicionar X-Content-Type-Options: nosniff.",
+        "url": "http://tesla.com.br"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: Permissions-Policy",
+        "severity": "low",
+        "description": "Sem controle explícito de permissões do browser.",
+        "recommendation": "Adicionar Permissions-Policy restritiva.",
+        "url": "http://tesla.com.br"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: Referrer-Policy",
+        "severity": "low",
+        "description": "Sem política de envio de referrer.",
+        "recommendation": "Adicionar Referrer-Policy: strict-origin-when-cross-origin.",
+        "url": "http://tesla.com.br"
+      },
+      {
+        "module": "headers",
+        "title": "Header informativo: X-Powered-By",
+        "severity": "medium",
+        "description": "Tecnologia backend exposta: Next.js, ARR/3.0, ASP.NET",
+        "evidence": "X-Powered-By: Next.js, ARR/3.0, ASP.NET",
+        "recommendation": "Remover ou ofuscar o header X-Powered-By.",
+        "url": "http://tesla.com.br"
+      }
+    ],
+    "endpoints": [],
+    "auth": [
+      {
+        "module": "auth",
+        "title": "Sem rate limiting aparente",
+        "severity": "high",
+        "description": "/login não bloqueou múltiplas tentativas consecutivas; risco de brute force.",
+        "evidence": "20 requisições consecutivas sem bloqueio HTTP 423/429.",
+        "recommendation": "Aplicar rate limiting por IP, conta e janela de tempo; registrar tentativas suspeitas.",
+        "url": "http://tesla.com.br/login"
+      }
+    ],
+    "ssl": [
+      {
+        "module": "ssl",
+        "title": "HTTPS não utilizado",
+        "severity": "high",
+        "description": "Alvo usa HTTP sem TLS.",
+        "recommendation": "Publicar aplicação exclusivamente por HTTPS e redirecionar HTTP para HTTPS.",
+        "url": "http://tesla.com.br"
+      }
+    ],
+    "info_leak": [],
+    "cors": [
+      {
+        "module": "cors",
+        "title": "CORS permite origem não confiável",
+        "severity": "high",
+        "description": "CORS aceita origem 'https://evil.com'.",
+        "evidence": "Access-Control-Allow-Origin: *; Access-Control-Allow-Credentials: ",
+        "recommendation": "Permitir apenas origens confiáveis e evitar credentials com origem dinâmica ou wildcard.",
+        "url": "http://tesla.com.br",
+        "status_code": 200
+      },
+      {
+        "module": "cors",
+        "title": "CORS permite origem não confiável",
+        "severity": "high",
+        "description": "CORS aceita origem 'null'.",
+        "evidence": "Access-Control-Allow-Origin: *; Access-Control-Allow-Credentials: ",
+        "recommendation": "Permitir apenas origens confiáveis e evitar credentials com origem dinâmica ou wildcard.",
+        "url": "http://tesla.com.br",
+        "status_code": 200
+      },
+      {
+        "module": "cors",
+        "title": "CORS permite origem não confiável",
+        "severity": "high",
+        "description": "CORS aceita origem 'http://tesla.com.br.evil.com'.",
+        "evidence": "Access-Control-Allow-Origin: *; Access-Control-Allow-Credentials: ",
+        "recommendation": "Permitir apenas origens confiáveis e evitar credentials com origem dinâmica ou wildcard.",
+        "url": "http://tesla.com.br",
+        "status_code": 200
+      }
+    ]
+  },
+  "errors": [],
+  "started_at": "2026-04-26T21:02:24.388765+00:00",
+  "finished_at": "2026-04-26T21:02:33.675718+00:00"
+}

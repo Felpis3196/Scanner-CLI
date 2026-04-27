@@ -1,0 +1,192 @@
+{
+  "target": "http://confiropasta.com.br",
+  "modules": [
+    "headers",
+    "endpoints",
+    "auth",
+    "ssl",
+    "info_leak",
+    "cors"
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 4,
+    "medium": 3,
+    "low": 2,
+    "info": 6,
+    "total": 15
+  },
+  "findings_by_module": {
+    "headers": [
+      {
+        "module": "headers",
+        "title": "Header ausente: Strict-Transport-Security",
+        "severity": "high",
+        "description": "HSTS não configurado; permite downgrade para HTTP.",
+        "recommendation": "Adicionar Strict-Transport-Security: max-age=31536000; includeSubDomains.",
+        "url": "http://confiropasta.com.br"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: X-Frame-Options",
+        "severity": "medium",
+        "description": "Sem proteção contra clickjacking.",
+        "recommendation": "Adicionar X-Frame-Options: DENY ou SAMEORIGIN.",
+        "url": "http://confiropasta.com.br"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: X-Content-Type-Options",
+        "severity": "medium",
+        "description": "MIME sniffing pode estar habilitado.",
+        "recommendation": "Adicionar X-Content-Type-Options: nosniff.",
+        "url": "http://confiropasta.com.br"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: Content-Security-Policy",
+        "severity": "high",
+        "description": "Sem Content-Security-Policy para reduzir impacto de XSS.",
+        "recommendation": "Configurar CSP compatível com a aplicação.",
+        "url": "http://confiropasta.com.br"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: Permissions-Policy",
+        "severity": "low",
+        "description": "Sem controle explícito de permissões do browser.",
+        "recommendation": "Adicionar Permissions-Policy restritiva.",
+        "url": "http://confiropasta.com.br"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: Referrer-Policy",
+        "severity": "low",
+        "description": "Sem política de envio de referrer.",
+        "recommendation": "Adicionar Referrer-Policy: strict-origin-when-cross-origin.",
+        "url": "http://confiropasta.com.br"
+      },
+      {
+        "module": "headers",
+        "title": "Header informativo: Server",
+        "severity": "medium",
+        "description": "Versão do servidor exposta: nginx/1.24.0 (Ubuntu)",
+        "evidence": "Server: nginx/1.24.0 (Ubuntu)",
+        "recommendation": "Remover ou ofuscar o header Server.",
+        "url": "http://confiropasta.com.br"
+      }
+    ],
+    "endpoints": [
+      {
+        "module": "endpoints",
+        "title": "Endpoint encontrado: /admin/config",
+        "severity": "info",
+        "description": "Redirecionamento",
+        "evidence": "HTTP 301; tamanho 178 bytes",
+        "recommendation": "Validar necessidade do endpoint e exigir autenticação quando aplicável.",
+        "url": "http://confiropasta.com.br/admin/config",
+        "status_code": 301,
+        "metadata": {
+          "path": "/admin/config",
+          "size": 178
+        }
+      },
+      {
+        "module": "endpoints",
+        "title": "Endpoint encontrado: /admin/deploy",
+        "severity": "info",
+        "description": "Redirecionamento",
+        "evidence": "HTTP 301; tamanho 178 bytes",
+        "recommendation": "Validar necessidade do endpoint e exigir autenticação quando aplicável.",
+        "url": "http://confiropasta.com.br/admin/deploy",
+        "status_code": 301,
+        "metadata": {
+          "path": "/admin/deploy",
+          "size": 178
+        }
+      },
+      {
+        "module": "endpoints",
+        "title": "Endpoint encontrado: /admin/login",
+        "severity": "info",
+        "description": "Redirecionamento",
+        "evidence": "HTTP 301; tamanho 178 bytes",
+        "recommendation": "Validar necessidade do endpoint e exigir autenticação quando aplicável.",
+        "url": "http://confiropasta.com.br/admin/login",
+        "status_code": 301,
+        "metadata": {
+          "path": "/admin/login",
+          "size": 178
+        }
+      },
+      {
+        "module": "endpoints",
+        "title": "Endpoint encontrado: /admin",
+        "severity": "info",
+        "description": "Redirecionamento",
+        "evidence": "HTTP 301; tamanho 178 bytes",
+        "recommendation": "Validar necessidade do endpoint e exigir autenticação quando aplicável.",
+        "url": "http://confiropasta.com.br/admin",
+        "status_code": 301,
+        "metadata": {
+          "path": "/admin",
+          "size": 178
+        }
+      },
+      {
+        "module": "endpoints",
+        "title": "Endpoint encontrado: /login",
+        "severity": "info",
+        "description": "Redirecionamento",
+        "evidence": "HTTP 301; tamanho 178 bytes",
+        "recommendation": "Validar necessidade do endpoint e exigir autenticação quando aplicável.",
+        "url": "http://confiropasta.com.br/login",
+        "status_code": 301,
+        "metadata": {
+          "path": "/login",
+          "size": 178
+        }
+      },
+      {
+        "module": "endpoints",
+        "title": "Endpoint encontrado: /register",
+        "severity": "info",
+        "description": "Redirecionamento",
+        "evidence": "HTTP 301; tamanho 178 bytes",
+        "recommendation": "Validar necessidade do endpoint e exigir autenticação quando aplicável.",
+        "url": "http://confiropasta.com.br/register",
+        "status_code": 301,
+        "metadata": {
+          "path": "/register",
+          "size": 178
+        }
+      }
+    ],
+    "auth": [
+      {
+        "module": "auth",
+        "title": "Sem rate limiting aparente",
+        "severity": "high",
+        "description": "/login não bloqueou múltiplas tentativas consecutivas; risco de brute force.",
+        "evidence": "20 requisições consecutivas sem bloqueio HTTP 423/429.",
+        "recommendation": "Aplicar rate limiting por IP, conta e janela de tempo; registrar tentativas suspeitas.",
+        "url": "http://confiropasta.com.br/login"
+      }
+    ],
+    "ssl": [
+      {
+        "module": "ssl",
+        "title": "HTTPS não utilizado",
+        "severity": "high",
+        "description": "Alvo usa HTTP sem TLS.",
+        "recommendation": "Publicar aplicação exclusivamente por HTTPS e redirecionar HTTP para HTTPS.",
+        "url": "http://confiropasta.com.br"
+      }
+    ],
+    "info_leak": [],
+    "cors": []
+  },
+  "errors": [],
+  "started_at": "2026-04-26T21:03:17.649470+00:00",
+  "finished_at": "2026-04-26T21:03:40.569877+00:00"
+}

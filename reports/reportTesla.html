@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebScan Report</title>
+    <style>
+        body { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: #0f172a; color: #e2e8f0; padding: 2rem; }
+        h1 { color: #38bdf8; }
+        .meta { color: #94a3b8; margin-bottom: 2rem; }
+        .summary { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+        .badge { padding: .5rem 1rem; border-radius: 4px; font-weight: bold; color: #fff; }
+        .badge.severity-critical { background: #dc2626; }
+        .badge.severity-high { background: #ea580c; }
+        .badge.severity-medium { background: #ca8a04; }
+        .badge.severity-low { background: #2563eb; }
+        .badge.severity-info { background: #6b7280; }
+        .badge.total { background: #334155; }
+        .finding { background: #1e293b; border-left: 4px solid #6b7280; padding: 1rem; margin: .75rem 0; border-radius: 4px; }
+        .finding.severity-critical { border-color: #dc2626; }
+        .finding.severity-critical .severity-label { color: #dc2626; }
+        .finding.severity-high { border-color: #ea580c; }
+        .finding.severity-high .severity-label { color: #ea580c; }
+        .finding.severity-medium { border-color: #ca8a04; }
+        .finding.severity-medium .severity-label { color: #ca8a04; }
+        .finding.severity-low { border-color: #2563eb; }
+        .finding.severity-low .severity-label { color: #2563eb; }
+        .finding.severity-info { border-color: #6b7280; }
+        .finding.severity-info .severity-label { color: #6b7280; }
+        .finding.error { border-color: #ca8a04; }
+        .section-title { color: #38bdf8; margin-top: 2rem; border-bottom: 1px solid #334155; padding-bottom: .5rem; }
+        .muted { color: #94a3b8; }
+        .small { font-size: .875rem; }
+        code { color: #bae6fd; }
+    </style>
+</head>
+<body>
+    <h1>WebScan — Relatório de Vulnerabilidades</h1>
+    <div class="meta">
+        Alvo: <code>http://tesla.com.br</code><br>
+        Início: 2026-04-26T21:02:24.388765+00:00<br>
+        Fim: 2026-04-26T21:02:33.675718+00:00
+    </div>
+
+    <div class="summary">
+        
+            
+            
+        
+            
+            
+                <div class="badge severity-high">6 HIGH</div>
+            
+        
+            
+            
+                <div class="badge severity-medium">3 MEDIUM</div>
+            
+        
+            
+            
+                <div class="badge severity-low">2 LOW</div>
+            
+        
+            
+            
+        
+        <div class="badge total">11 TOTAL</div>
+    </div>
+
+    
+
+    
+        
+            <h2 class="section-title">Headers de Segurança</h2>
+            
+                
+                <div class="finding severity-high">
+                    <strong class="severity-label">[HIGH]</strong>
+                    <strong>Header ausente: Strict-Transport-Security</strong>
+                    <p>HSTS não configurado; permite downgrade para HTTP.</p>
+                    <div class="small muted">URL: http://tesla.com.br</div>
+                    
+                    <div class="small muted">Recomendação: Adicionar Strict-Transport-Security: max-age=31536000; includeSubDomains.</div>
+                </div>
+            
+                
+                <div class="finding severity-medium">
+                    <strong class="severity-label">[MEDIUM]</strong>
+                    <strong>Header ausente: X-Frame-Options</strong>
+                    <p>Sem proteção contra clickjacking.</p>
+                    <div class="small muted">URL: http://tesla.com.br</div>
+                    
+                    <div class="small muted">Recomendação: Adicionar X-Frame-Options: DENY ou SAMEORIGIN.</div>
+                </div>
+            
+                
+                <div class="finding severity-medium">
+                    <strong class="severity-label">[MEDIUM]</strong>
+                    <strong>Header ausente: X-Content-Type-Options</strong>
+                    <p>MIME sniffing pode estar habilitado.</p>
+                    <div class="small muted">URL: http://tesla.com.br</div>
+                    
+                    <div class="small muted">Recomendação: Adicionar X-Content-Type-Options: nosniff.</div>
+                </div>
+            
+                
+                <div class="finding severity-low">
+                    <strong class="severity-label">[LOW]</strong>
+                    <strong>Header ausente: Permissions-Policy</strong>
+                    <p>Sem controle explícito de permissões do browser.</p>
+                    <div class="small muted">URL: http://tesla.com.br</div>
+                    
+                    <div class="small muted">Recomendação: Adicionar Permissions-Policy restritiva.</div>
+                </div>
+            
+                
+                <div class="finding severity-low">
+                    <strong class="severity-label">[LOW]</strong>
+                    <strong>Header ausente: Referrer-Policy</strong>
+                    <p>Sem política de envio de referrer.</p>
+                    <div class="small muted">URL: http://tesla.com.br</div>
+                    
+                    <div class="small muted">Recomendação: Adicionar Referrer-Policy: strict-origin-when-cross-origin.</div>
+                </div>
+            
+                
+                <div class="finding severity-medium">
+                    <strong class="severity-label">[MEDIUM]</strong>
+                    <strong>Header informativo: X-Powered-By</strong>
+                    <p>Tecnologia backend exposta: Next.js, ARR/3.0, ASP.NET</p>
+                    <div class="small muted">URL: http://tesla.com.br</div>
+                    <div class="small muted">Evidência: X-Powered-By: Next.js, ARR/3.0, ASP.NET</div>
+                    <div class="small muted">Recomendação: Remover ou ofuscar o header X-Powered-By.</div>
+                </div>
+            
+        
+    
+        
+    
+        
+            <h2 class="section-title">Falhas de Autenticação</h2>
+            
+                
+                <div class="finding severity-high">
+                    <strong class="severity-label">[HIGH]</strong>
+                    <strong>Sem rate limiting aparente</strong>
+                    <p>/login não bloqueou múltiplas tentativas consecutivas; risco de brute force.</p>
+                    <div class="small muted">URL: http://tesla.com.br/login</div>
+                    <div class="small muted">Evidência: 20 requisições consecutivas sem bloqueio HTTP 423/429.</div>
+                    <div class="small muted">Recomendação: Aplicar rate limiting por IP, conta e janela de tempo; registrar tentativas suspeitas.</div>
+                </div>
+            
+        
+    
+        
+            <h2 class="section-title">SSL/TLS</h2>
+            
+                
+                <div class="finding severity-high">
+                    <strong class="severity-label">[HIGH]</strong>
+                    <strong>HTTPS não utilizado</strong>
+                    <p>Alvo usa HTTP sem TLS.</p>
+                    <div class="small muted">URL: http://tesla.com.br</div>
+                    
+                    <div class="small muted">Recomendação: Publicar aplicação exclusivamente por HTTPS e redirecionar HTTP para HTTPS.</div>
+                </div>
+            
+        
+    
+        
+    
+        
+            <h2 class="section-title">Configuração CORS</h2>
+            
+                
+                <div class="finding severity-high">
+                    <strong class="severity-label">[HIGH]</strong>
+                    <strong>CORS permite origem não confiável</strong>
+                    <p>CORS aceita origem &#39;https://evil.com&#39;.</p>
+                    <div class="small muted">URL: http://tesla.com.br</div>
+                    <div class="small muted">Evidência: Access-Control-Allow-Origin: *; Access-Control-Allow-Credentials: </div>
+                    <div class="small muted">Recomendação: Permitir apenas origens confiáveis e evitar credentials com origem dinâmica ou wildcard.</div>
+                </div>
+            
+                
+                <div class="finding severity-high">
+                    <strong class="severity-label">[HIGH]</strong>
+                    <strong>CORS permite origem não confiável</strong>
+                    <p>CORS aceita origem &#39;null&#39;.</p>
+                    <div class="small muted">URL: http://tesla.com.br</div>
+                    <div class="small muted">Evidência: Access-Control-Allow-Origin: *; Access-Control-Allow-Credentials: </div>
+                    <div class="small muted">Recomendação: Permitir apenas origens confiáveis e evitar credentials com origem dinâmica ou wildcard.</div>
+                </div>
+            
+                
+                <div class="finding severity-high">
+                    <strong class="severity-label">[HIGH]</strong>
+                    <strong>CORS permite origem não confiável</strong>
+                    <p>CORS aceita origem &#39;http://tesla.com.br.evil.com&#39;.</p>
+                    <div class="small muted">URL: http://tesla.com.br</div>
+                    <div class="small muted">Evidência: Access-Control-Allow-Origin: *; Access-Control-Allow-Credentials: </div>
+                    <div class="small muted">Recomendação: Permitir apenas origens confiáveis e evitar credentials com origem dinâmica ou wildcard.</div>
+                </div>
+            
+        
+    
+
+    
+</body>
+</html>

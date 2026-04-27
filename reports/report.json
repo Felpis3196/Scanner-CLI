@@ -1,0 +1,107 @@
+{
+  "target": "http://localhost:3000",
+  "modules": [
+    "headers",
+    "endpoints",
+    "auth",
+    "ssl",
+    "info_leak",
+    "cors"
+  ],
+  "summary": {
+    "critical": 0,
+    "high": 4,
+    "medium": 3,
+    "low": 2,
+    "info": 0,
+    "total": 9
+  },
+  "findings_by_module": {
+    "headers": [
+      {
+        "module": "headers",
+        "title": "Header ausente: Strict-Transport-Security",
+        "severity": "high",
+        "description": "HSTS não configurado; permite downgrade para HTTP.",
+        "recommendation": "Adicionar Strict-Transport-Security: max-age=31536000; includeSubDomains.",
+        "url": "http://localhost:3000"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: X-Frame-Options",
+        "severity": "medium",
+        "description": "Sem proteção contra clickjacking.",
+        "recommendation": "Adicionar X-Frame-Options: DENY ou SAMEORIGIN.",
+        "url": "http://localhost:3000"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: X-Content-Type-Options",
+        "severity": "medium",
+        "description": "MIME sniffing pode estar habilitado.",
+        "recommendation": "Adicionar X-Content-Type-Options: nosniff.",
+        "url": "http://localhost:3000"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: Content-Security-Policy",
+        "severity": "high",
+        "description": "Sem Content-Security-Policy para reduzir impacto de XSS.",
+        "recommendation": "Configurar CSP compatível com a aplicação.",
+        "url": "http://localhost:3000"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: Permissions-Policy",
+        "severity": "low",
+        "description": "Sem controle explícito de permissões do browser.",
+        "recommendation": "Adicionar Permissions-Policy restritiva.",
+        "url": "http://localhost:3000"
+      },
+      {
+        "module": "headers",
+        "title": "Header ausente: Referrer-Policy",
+        "severity": "low",
+        "description": "Sem política de envio de referrer.",
+        "recommendation": "Adicionar Referrer-Policy: strict-origin-when-cross-origin.",
+        "url": "http://localhost:3000"
+      },
+      {
+        "module": "headers",
+        "title": "Header informativo: X-Powered-By",
+        "severity": "medium",
+        "description": "Tecnologia backend exposta: Next.js",
+        "evidence": "X-Powered-By: Next.js",
+        "recommendation": "Remover ou ofuscar o header X-Powered-By.",
+        "url": "http://localhost:3000"
+      }
+    ],
+    "endpoints": [],
+    "auth": [
+      {
+        "module": "auth",
+        "title": "Sem rate limiting aparente",
+        "severity": "high",
+        "description": "/login não bloqueou múltiplas tentativas consecutivas; risco de brute force.",
+        "evidence": "20 requisições consecutivas sem bloqueio HTTP 423/429.",
+        "recommendation": "Aplicar rate limiting por IP, conta e janela de tempo; registrar tentativas suspeitas.",
+        "url": "http://localhost:3000/login"
+      }
+    ],
+    "ssl": [
+      {
+        "module": "ssl",
+        "title": "HTTPS não utilizado",
+        "severity": "high",
+        "description": "Alvo usa HTTP sem TLS.",
+        "recommendation": "Publicar aplicação exclusivamente por HTTPS e redirecionar HTTP para HTTPS.",
+        "url": "http://localhost:3000"
+      }
+    ],
+    "info_leak": [],
+    "cors": []
+  },
+  "errors": [],
+  "started_at": "2026-04-26T21:05:01.830840+00:00",
+  "finished_at": "2026-04-26T21:05:02.773573+00:00"
+}

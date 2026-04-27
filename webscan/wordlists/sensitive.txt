@@ -1,0 +1,20 @@
+# Sensitive files and routes
+/.env
+/.git/config
+/.svn/entries
+/.DS_Store
+/config.php
+/config.json
+/settings.py
+/local_settings.py
+/web.config
+/wp-config.php
+/database.sql
+/dump.sql
+/backup.sql
+/backup.zip
+/phpinfo.php
+/debug
+/server-status
+/error.log
+/logs
